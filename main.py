@@ -1,5 +1,14 @@
 from random import randint
 
+def get_valid_guess(left_range: int, right_range: int) -> int:
+    while True:
+        user_guess = input(f"\nEnter your guess in range {left_range} to {right_range}: ")
+        if user_guess.isdecimal():
+            user_guess = int(user_guess)
+            if user_guess in range(left_range, right_range + 1):
+                return user_guess
+        print(f"\n🛑 Input error! \nPlease enter an integer from {left_range} to {right_range}. This attempt does not count.")
+
 # Global economy system
 coins = 10
 
@@ -50,16 +59,9 @@ while True:
 
             # --- USER INPUT & VALIDATION ---
             # Continuously prompt for a guess until a valid integer between 1 and 100 is entered
-            while True:
-                check_input_num = input("Enter your guess: ")
 
-                if check_input_num.isdigit() and int(check_input_num) in range(1, 101):
-
-                    num = int(check_input_num)
-                    tries -= 1
-                    break
-
-                print("\n🛑 Input error! \nPlease enter an integer from 1 to 100. This attempt does not count.")
+            num = get_valid_guess(1, 100)
+            tries -= 1
 
             # --- GAME LOGIC & RESULT CHECK ---
             if num == random_number:
